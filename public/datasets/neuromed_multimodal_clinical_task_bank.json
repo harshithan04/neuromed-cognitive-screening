@@ -1,0 +1,346 @@
+{
+  "datasetName": "NeuroMed Comprehensive Multimodal Clinical Task Bank & Biomarker Stimuli",
+  "version": "2.4.0",
+  "description": "Standardized neuropsychological, acoustic, computational linguistic, and psychomotor task stimuli across 6 diagnostic modules.",
+  "diagnosticModules": {
+    "Module_A_Speech_Acoustics": {
+      "name": "Speech, Vocal Biomarkers & Diadochokinesia",
+      "tests": [
+        {
+          "testId": "A1",
+          "title": "Prosodic Paragraph Reading",
+          "clinicalTarget": "Phonation pause ratio, fundamental frequency variance, hesitation intervals",
+          "demographicTexts": {
+            "english": "The North Wind and the Sun were disputing which was the stronger, when a traveler came along wrapped in a warm cloak. They agreed that the one who first succeeded in making the traveler take his cloak off should be considered stronger.",
+            "spanish": "El viento del norte y el sol disputaban sobre cu\u00e1l de ellos era m\u00e1s fuerte, cuando pas\u00f3 un viajero envuelto en una capa c\u00e1lida.",
+            "french": "La bise et le soleil se disputaient, chacun pr\u00e9tendant \u00eatre le plus fort, quand ils virent un voyageur qui s'avan\u00e7ait envelopp\u00e9 dans son manteau.",
+            "german": "Einst stritten sich Nordwind und Sonne, wer von ihnen beiden wohl der St\u00e4rkere w\u00e4re, als ein Wanderer in einen warmen Mantel geh\u00fcllt des Weges kam."
+          }
+        },
+        {
+          "testId": "A2",
+          "title": "Sustained Vowel /a/ Phonation",
+          "clinicalTarget": "Vocal tremor frequency, local jitter (pitch perturbation), shimmer (amplitude perturbation), and harmonics-to-noise ratio (HNR)",
+          "minimumDurationSeconds": 10.0,
+          "targetFrequencyHz": "120 - 250 Hz"
+        },
+        {
+          "testId": "A3",
+          "title": "Diadochokinetic (DDK) Motor Speech Rate",
+          "clinicalTarget": "Rapid alternating oral-motor syllable repetition rate (/pa-ta-ka/), dysarthria index",
+          "targetSyllables": [
+            "PA",
+            "TA",
+            "KA"
+          ],
+          "normativeRepetitionRate": "5.5 - 7.2 syllables/sec"
+        }
+      ]
+    },
+    "Module_B_Language_NLP": {
+      "name": "Computational Linguistics, Semantics & Syntactic Complexity",
+      "tests": [
+        {
+          "testId": "B1",
+          "title": "Picture Scene Narrative Description",
+          "clinicalTarget": "Lexical diversity (Type-Token Ratio TTR), semantic coherence, closed vs. open class words",
+          "stimuliScenes": [
+            {
+              "id": "scene_dinner",
+              "name": "Family Dinner Scene",
+              "image": "images/family_dinner.png",
+              "thematicUnits": [
+                "parents laughing",
+                "boy eating pasta",
+                "girl smiling",
+                "wine glasses",
+                "salad bowl"
+              ]
+            },
+            {
+              "id": "scene_market",
+              "name": "Bustling Farmers Market",
+              "image": "images/market_scene.png",
+              "thematicUnits": [
+                "fruit vendor",
+                "vegetable crates",
+                "shoppers browsing",
+                "wooden stalls"
+              ]
+            },
+            {
+              "id": "scene_playground",
+              "name": "School Playground",
+              "image": "images/school_playground.png",
+              "thematicUnits": [
+                "children on swings",
+                "red slide",
+                "soccer game",
+                "trees and sunshine"
+              ]
+            }
+          ]
+        },
+        {
+          "testId": "B2",
+          "title": "Timed Category Semantic Fluency (60s)",
+          "clinicalTarget": "Semantic retrieval, clustering size, switching frequency, semantic anomia",
+          "ontologies": {
+            "animals": [
+              "dog",
+              "cat",
+              "elephant",
+              "lion",
+              "tiger",
+              "bear",
+              "horse",
+              "cow",
+              "sheep",
+              "goat",
+              "monkey",
+              "deer",
+              "rabbit",
+              "wolf",
+              "fox",
+              "zebra",
+              "giraffe",
+              "kangaroo",
+              "panda",
+              "hippopotamus"
+            ],
+            "fruits_vegetables": [
+              "apple",
+              "banana",
+              "orange",
+              "grape",
+              "mango",
+              "strawberry",
+              "pineapple",
+              "carrot",
+              "broccoli",
+              "potato",
+              "tomato",
+              "onion",
+              "cucumber",
+              "spinach",
+              "cabbage",
+              "peas"
+            ],
+            "supermarket_items": [
+              "milk",
+              "bread",
+              "eggs",
+              "butter",
+              "cheese",
+              "rice",
+              "cereal",
+              "pasta",
+              "sugar",
+              "salt",
+              "coffee",
+              "tea",
+              "juice",
+              "soap",
+              "toothpaste",
+              "shampoo",
+              "napkins",
+              "detergent"
+            ],
+            "tools": [
+              "hammer",
+              "screwdriver",
+              "wrench",
+              "pliers",
+              "saw",
+              "drill",
+              "chisel",
+              "tape measure",
+              "level",
+              "axe",
+              "anvil",
+              "paintbrush",
+              "screw",
+              "nail"
+            ]
+          }
+        },
+        {
+          "testId": "B3",
+          "title": "Contextual Sentence Completion",
+          "clinicalTarget": "Syntactic comprehension, contextual cloze accuracy, latency",
+          "prompts": [
+            {
+              "prompt": "Because the weather forecast predicted heavy rain, she decided to take her...",
+              "expectedCompletion": "umbrella",
+              "semanticAlternatives": [
+                "raincoat",
+                "jacket"
+              ]
+            },
+            {
+              "prompt": "He put the key into the lock, turned it clockwise, and opened the...",
+              "expectedCompletion": "door",
+              "semanticAlternatives": [
+                "gate",
+                "entrance"
+              ]
+            },
+            {
+              "prompt": "To cut the freshly baked loaf of bread into even slices, he reached for a sharp...",
+              "expectedCompletion": "knife",
+              "semanticAlternatives": [
+                "bread knife",
+                "blade"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "Module_C_Memory_Retention": {
+      "name": "Encoding, Narrative Integrity, Delayed Retention Decay & Orientation",
+      "tests": [
+        {
+          "testId": "C1",
+          "title": "Immediate 5-Word List Recall",
+          "clinicalTarget": "Short-term encoding capacity",
+          "wordBanks": {
+            "adult": [
+              "VELVET",
+              "CHURCH",
+              "DAISY",
+              "RED",
+              "SILK"
+            ],
+            "senior": [
+              "ORANGE",
+              "CHAIR",
+              "GUITAR",
+              "BLUE",
+              "COTTON"
+            ],
+            "child": [
+              "APPLE",
+              "HOUSE",
+              "PUPPY",
+              "GREEN",
+              "BALL"
+            ]
+          }
+        },
+        {
+          "testId": "C2",
+          "title": "Logical Story Narrative Acquisition",
+          "clinicalTarget": "Contextual narrative acquisition and thematic integrity",
+          "stories": [
+            {
+              "cohort": "adult",
+              "title": "Ananya's Tuesday Morning in Bengaluru",
+              "text": "Ananya Sharma from Bengaluru lost her black leather handbag on Tuesday near MG Road. It contained five hundred rupees, a silver key, and her prescription glasses.",
+              "scoringUnits": [
+                "Ananya Sharma",
+                "Bengaluru / MG Road",
+                "Tuesday morning",
+                "black leather handbag",
+                "500 rupees",
+                "silver key",
+                "glasses"
+              ]
+            },
+            {
+              "cohort": "senior",
+              "title": "Ramesh's Saturday Walk in Mysuru",
+              "text": "Ramesh Kumar from Mysuru visited the traditional sweet bakery on Saturday morning. He purchased fresh Mysore Pak, a bottle of warm milk, and a morning newspaper before boarding the nine o'clock bus.",
+              "scoringUnits": [
+                "Ramesh Kumar",
+                "Mysuru",
+                "Saturday morning",
+                "bakery",
+                "Mysore Pak",
+                "warm milk",
+                "newspaper",
+                "nine o'clock bus"
+              ]
+            }
+          ]
+        },
+        {
+          "testId": "C3",
+          "title": "Delayed Word List Retention Decay",
+          "clinicalTarget": "Long-term episodic retention, exponential forgetting decay factor"
+        },
+        {
+          "testId": "C4",
+          "title": "Temporal & Spatial Orientation",
+          "clinicalTarget": "6-axial temporal, geographic, and episodic orientation",
+          "questions": [
+            "What day of the week is today?",
+            "Which month of the year is this?",
+            "What year are we currently in?",
+            "What city or location are you currently in?",
+            "What season of the year is it right now?",
+            "How old are you or what year were you born?"
+          ]
+        }
+      ]
+    },
+    "Module_D_Executive_Attention": {
+      "name": "Psychomotor Latency, Continuous Attention, Inhibition & Social Cognition",
+      "tests": [
+        {
+          "testId": "D1",
+          "title": "Simple Reaction Time (SRT)",
+          "clinicalTarget": "Mean response latency (ms), intra-individual variability, premature responses",
+          "trialCount": 5
+        },
+        {
+          "testId": "D2",
+          "title": "Continuous Performance Attention Task (Letter Stream X)",
+          "clinicalTarget": "Signal Detection Theory sensitivity index d-prime (d') and criterion (c)",
+          "sequenceLength": 24,
+          "targetRate": "25% target X presentation"
+        },
+        {
+          "testId": "D3",
+          "title": "Eriksen Flanker Task",
+          "clinicalTarget": "Executive inhibitory control, conflict resolution latency differential"
+        },
+        {
+          "testId": "D4",
+          "title": "Social Judgment & Dilemma Reasoning",
+          "clinicalTarget": "Frontotemporal disinhibition, prosocial moral judgment",
+          "scenarios": [
+            "You find someone's wallet with cash and an ID card lying on the sidewalk. What would you do?",
+            "At the grocery store, the cashier accidentally gives you twenty dollars extra change. What would you do?",
+            "You see an elderly passenger drop their smartphone while hurrying onto a subway train. What would you do?"
+          ]
+        }
+      ]
+    },
+    "Module_E_Kinematic_Motor": {
+      "name": "Archimedes Spiral & Alternating Finger Tapping",
+      "tests": [
+        {
+          "testId": "E1",
+          "title": "Archimedes Spiral Drawing Steadiness",
+          "clinicalTarget": "Radial deviation RMS, kinematic smoothness, tremor frequency band (4-8 Hz)"
+        },
+        {
+          "testId": "E2",
+          "title": "Two-Finger Rapid Alternating Tapping (15s)",
+          "clinicalTarget": "Inter-tap intervals (ITI), tapping frequency (Hz), motor fatigue decrement"
+        }
+      ]
+    },
+    "Module_F_Oculomotor_Saccades": {
+      "name": "Visual Fixation & Anti-Saccadic Gaze Inhibition",
+      "tests": [
+        {
+          "testId": "F1",
+          "title": "8-Trial Visual Anti-Saccade Battery",
+          "clinicalTarget": "Anti-saccade error rate, saccadic latency, fronto-striatal inhibition"
+        }
+      ]
+    }
+  }
+}

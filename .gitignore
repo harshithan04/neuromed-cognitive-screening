@@ -1,0 +1,28 @@
+# Dependencies & builds
+node_modules/
+dist/
+.vite/
+
+# Environment variables (NEVER commit real API keys or JWT secrets)
+.env
+server/.env
+*.env
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local runtime databases, logs & recordings
+*.db
+*.sqlite
+*.sqlite3
+.launcher_logs/
+recordings/
+
+# Temporary / archive artifacts
+uploaded_zip_inspect/
+*.zip
+.DS_Store
+Thumbs.db

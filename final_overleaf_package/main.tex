@@ -1,0 +1,302 @@
+﻿\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{url}
+\usepackage{balance}
+
+\graphicspath{{figures/}{./}}
+
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+
+\makeatletter
+ \let\old@ps@headings\ps@headings
+ \let\old@ps@IEEEtitlepagestyle\ps@IEEEtitlepagestyle
+ \def\confheader#1{%
+ % for the first page
+ \def\ps@IEEEtitlepagestyle{%
+ \old@ps@IEEEtitlepagestyle%
+ \def\@oddhead{\strut\hfill#1\hfill\strut}%
+ \def\@evenhead{\strut\hfill#1\hfill\strut}%
+ }%
+ \ps@headings%
+ }
+ \makeatother
+
+\confheader{%
+ 2027 4\textsuperscript{th} International Conference on Data Science and Information System (ICDSIS)
+ }
+
+%%footer
+\usepackage[pscoord]{eso-pic}
+\newcommand{\placetextbox}[3]{
+ \setbox0=\hbox{#3}
+ \AddToShipoutPictureFG*{ \put(\LenToUnit{#1\paperwidth},\LenToUnit{#2\paperheight}){\vtop{{\null}\makebox[0pt][c]{#3}}}
+ }
+ }
+\placetextbox{.23}{0.055}{\small{979-8-3195-3999-1/27/\$31.00~\copyright 2027 IEEE}}
+
+\newcommand{\safeincludegraphic}[2][]{%
+    \IfFileExists{#2.pdf}{%
+        \includegraphics[#1]{#2.pdf}%
+    }{%
+        \IfFileExists{figures/#2.pdf}{%
+            \includegraphics[#1]{figures/#2.pdf}%
+        }{%
+            \IfFileExists{#2.png}{%
+                \includegraphics[#1]{#2.png}%
+            }{%
+                \IfFileExists{figures/#2.png}{%
+                    \includegraphics[#1]{figures/#2.png}%
+                }{%
+                    \IfFileExists{#2}{%
+                        \includegraphics[#1]{#2}%
+                    }{%
+                        \fbox{\parbox[c][3.8cm][c]{0.92\linewidth}{\centering \textbf{[Figure: #2]}\\\vspace{4pt}\small (Upload #2.pdf to Overleaf to display graphic)}}%
+                    }%
+                }%
+            }%
+        }%
+    }%
+}
+
+\begin{document}
+
+\title{NeuroMed: Real-Time Neurocognitive Disorder Screening Using AI-Driven Speech and Behavioural Analytics}
+
+\author{
+\IEEEauthorblockN{HARSHITHA N}
+\IEEEauthorblockA{USN: 4MC23IS041\\
+\textit{Department of Information Science and Engineering}\\
+\textit{Malnad College of Engineering}\\
+Hassan, Karnataka, India\\
+harshithan200424@gmail.com}
+\and
+\IEEEauthorblockN{JEEVITHA D J}
+\IEEEauthorblockA{USN: 4MC23IS051\\
+\textit{Department of Information Science and Engineering}\\
+\textit{Malnad College of Engineering}\\
+Hassan, Karnataka, India\\
+jeevithadj125@gmail.com}
+\and
+\IEEEauthorblockN{PRERANA K}
+\IEEEauthorblockA{USN: 4MC23IS081\\
+\textit{Department of Information Science and Engineering}\\
+\textit{Malnad College of Engineering}\\
+Hassan, Karnataka, India\\
+preranadoreswamy@gmail.com}
+\and
+\IEEEauthorblockN{HARSHITHA H S}
+\IEEEauthorblockA{USN: 4MC23IS039\\
+\textit{Department of Information Science and Engineering}\\
+\textit{Malnad College of Engineering}\\
+Hassan, Karnataka, India\\
+harshithahs641@gmail.com}
+\and
+\IEEEauthorblockN{Mrs. SHRUTHI D V}
+\IEEEauthorblockA{\textit{Assistant Professor (Project Guide)}\\
+\textit{Department of Information Science and Engineering}\\
+\textit{Malnad College of Engineering}\\
+Hassan, Karnataka, India\\
+dvs@mcehassan.ac.in}
+}
+
+\maketitle
+
+\begin{abstract}
+Changes in speech, language, memory, attention, and motor behaviour can accompany neurocognitive and neurodegenerative conditions, but no single behavioural measure is sufficient to distinguish these conditions reliably. This paper presents NeuroMed, a web-based research prototype designed to collect several low-burden cognitive and behavioural measures and organize them for computer-assisted screening. The current application combines speech and acoustic tasks, language-based activities, memory exercises, and executive-function tests within a React--Express--Python architecture. Its intended feature pipeline includes speaking rate and pauses, lexical and semantic measures, recall performance, reaction time, and signal-detection measures. The project presentation also proposes motor-kinematic and oculomotor tasks as extensions. A multimodal feature representation and an explainability layer are described as the intended research direction; however, inspection of the supplied implementation indicates that some named deep-learning components are placeholders and that some outputs are generated using heuristic or random fallback values. Three evaluation graphics supplied with the project report a 94.7\% overall accuracy and a macro ROC-AUC of 0.968, but the dataset, split files, training logs, and reproducible prediction outputs were not available to independently verify these figures. We therefore treat those plots as provisional project artefacts rather than validated clinical evidence. The paper documents the framework, its implementation status, and the evaluation protocol required to establish performance. NeuroMed is intended for research exploration and must not be used to diagnose or guide treatment.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Neurocognitive screening, multimodal machine learning, speech analysis, cognitive assessment, explainable artificial intelligence, digital biomarkers.
+\end{IEEEkeywords}
+
+\section{Introduction}
+Neurocognitive disorders can affect memory, language, attention, executive function, and movement. Early symptoms may be subtle and can overlap across conditions, making assessment a multi-step process rather than a decision that can be made from one symptom alone. Research has explored machine-learning methods for Alzheimer's disease (AD), Parkinson's disease (PD), and dementia-related conditions using clinical variables, speech, neuroimaging, and electroencephalography (EEG). These studies provide useful evidence that computational methods can detect patterns in health-related data, but their results depend on the population, the data collection protocol, and the evaluation design.
+
+The supplied literature illustrates several directions. Bennet \textit{et al.} examine machine learning for Alzheimer's disease recognition \cite{bennet2024}; Banu \textit{et al.} and Rama Ganesh \textit{et al.} investigate deep-learning approaches to Alzheimer's classification \cite{banu,ganesh}. EEG studies use frequency and time-frequency features, including wavelet or spectrogram representations, for dementia classification \cite{durongbhan,sen,bakare,cura}. Other work focuses on the difficult distinction between AD and frontotemporal dementia (FTD), including explainable models, EEG network features, and variational mode decomposition \cite{lee2024,lee2025,si,bhattacharya}. McCombe \textit{et al.} explore machine learning for differentiating dementia with Lewy bodies (DLB) from AD using heterogeneous data \cite{mccombe}. These studies motivate the use of computational analysis, but they do not establish that a new system will generalize without its own data and evaluation.
+
+NeuroMed was developed as a browser-accessible prototype that groups short tasks into speech/acoustic, language, memory, and executive-function areas. Its motivation is practical: use common input devices to collect structured responses and present them in one workflow. The project presentation proposes extending the battery to motor-kinematic and oculomotor measures, but the available software does not demonstrate that every proposed module is fully implemented. We therefore separate the current prototype from the wider design proposed for future work.
+
+The paper makes three contributions. First, it describes a modular web-based workflow for collecting heterogeneous cognitive and behavioural observations. Second, it maps these observations to candidate features that can be evaluated in a reproducible machine-learning pipeline. Third, it identifies the implementation and validation gaps that must be resolved before performance claims can be treated as research findings. Unlike a clinical diagnostic study, this paper does not claim that the present prototype has established diagnostic accuracy.
+
+\section{Related Work}
+\subsection{Machine Learning for Alzheimer's Disease}
+Bennet \textit{et al.} discuss machine-learning approaches to Alzheimer's disease recognition \cite{bennet2024}. Banu \textit{et al.} explore deep learning for Alzheimer's detection, while Rama Ganesh \textit{et al.} examine multi-class classification using deep-learning techniques \cite{banu,ganesh}. Together, these studies illustrate the use of learned representations for disease-related classification. However, image-based and structured clinical-data approaches require careful attention to dataset composition, label definitions, and class balance. Their results cannot be transferred directly to a speech-and-behaviour platform because the input modalities and target populations differ.
+
+\subsection{EEG-Based Dementia Classification}
+Durongbhan \textit{et al.} propose a dementia classification framework using frequency and time-frequency features from EEG signals \cite{durongbhan}. Sen \textit{et al.} investigate time-frequency images for deep learning \cite{sen}, while Bakare \textit{et al.} and Cura \textit{et al.} consider machine learning and sub-band time-frequency approaches for EEG-based classification \cite{bakare,cura}. These methods are relevant because they show how signal processing can turn raw physiological measurements into structured features. Nevertheless, EEG is not collected by the current NeuroMed prototype, and those results are used here as methodological context rather than as evidence of NeuroMed performance.
+
+\subsection{Differentiating AD, FTD, and DLB}
+Differential classification is challenging when disorders share cognitive or behavioural features. Lee \textit{et al.} investigate explainable machine learning for AD and FTD using EEG \cite{lee2024}; Lee and Lee study EEG-based diagnosis of AD and FTD \cite{lee2025}; and Si \textit{et al.} use resting-state multilayer EEG networks to distinguish the two conditions \cite{si}. Bhattacharya \textit{et al.} combine variational mode decomposition and machine learning for AD/FTD prediction \cite{bhattacharya}. McCombe \textit{et al.} explore heterogeneous clinical data for DLB versus AD \cite{mccombe}. These works motivate careful class-wise evaluation and interpretability, while also showing that claims of differential screening must be supported by labelled and representative data.
+
+\subsection{Research Gap and Positioning}
+The reviewed papers largely focus on a particular modality, dataset, or pair of diagnoses. NeuroMed instead aims to provide a unified user-facing workflow for speech, language, memory, and executive-function tasks. This is a software and research-framework contribution, not proof that combining these features necessarily improves classification. The relevant empirical question is whether features from multiple task groups add reproducible value over simpler baselines when evaluated on the same participant-level data split.
+
+\begin{table}[t]
+\caption{Themes in the supplied literature and their relationship to NeuroMed}
+\label{tab:lit}
+\centering
+\footnotesize
+\begin{tabular}{p{0.24\columnwidth}p{0.31\columnwidth}p{0.33\columnwidth}}
+\toprule
+\textbf{Research theme} & \textbf{Representative studies} & \textbf{Relevance and boundary}\\
+\midrule
+AD classification & Bennet \textit{et al.}; Banu \textit{et al.}; Rama Ganesh \textit{et al.} \cite{bennet2024,banu,ganesh} & Supports ML as a research direction; inputs and labels differ from NeuroMed.\\
+EEG signal analysis & Durongbhan \textit{et al.}; Sen \textit{et al.}; Bakare \textit{et al.}; Cura \textit{et al.} \cite{durongbhan,sen,bakare,cura} & Demonstrates feature engineering and time-frequency methods; EEG is not a current NeuroMed input.\\
+AD--FTD differentiation & Lee \textit{et al.}; Lee and Lee; Si \textit{et al.}; Bhattacharya \textit{et al.} \cite{lee2024,lee2025,si,bhattacharya} & Motivates class-wise analysis and explainability; external results cannot validate this prototype.\\
+DLB versus AD & McCombe \textit{et al.} \cite{mccombe} & Highlights differential screening using heterogeneous information.\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{System Overview and Current Implementation}
+Fig.~\ref{fig:workflow} summarizes the intended data flow. The React interface presents tasks and collects user responses; an Express server manages application requests and persistence; Python modules perform selected feature calculations and scoring. SQLite is used for local application data. The design supports a workflow from consent and profile information to assessment and report display. As with any system handling health-related information, the prototype should be tested with non-sensitive or properly consented data and should not be deployed as a clinical service without security and governance review.
+
+\begin{figure}[t]
+\centering
+\fbox{\begin{minipage}{0.94\columnwidth}\centering
+Participant interaction\\[2pt]
+$\downarrow$\\[2pt]
+Speech / Language / Memory / Executive tasks\\[2pt]
+$\downarrow$\\[2pt]
+Feature extraction and quality checks\\[2pt]
+$\downarrow$\\[2pt]
+Feature vector + model inference (when validated)\\[2pt]
+$\downarrow$\\[2pt]
+Explanation and research report
+\end{minipage}}
+\caption{Conceptual NeuroMed workflow. The final inference stage requires a validated, reproducible model; it should not be interpreted as a clinical diagnosis.}
+\label{fig:workflow}
+\end{figure}
+
+\subsection{Assessment Domains}
+The current software groups tasks into four broad areas. Speech/acoustic tasks include paragraph reading, sustained-vowel phonation, and rapid syllable production. Language tasks include picture description, category fluency, and sentence completion. Memory tasks include immediate recall, story recall, delayed recall, and orientation. Executive-function tasks include reaction time, sustained attention, emotion recognition, and social-judgement prompts. These tasks generate observations such as response duration, word counts, recall accuracy, and reaction time. They are candidate screening features, not disorder-specific biomarkers by themselves.
+
+The presentation additionally proposes a motor domain (for example, spiral drawing and alternating tapping) and an oculomotor domain (for example, anti-saccade and fixation measures). These are treated as planned extensions unless the implementation is updated to capture the required input streams and compute their features reliably. This distinction matters because the supplied SHAP figure includes motor and oculomotor feature names that are not demonstrably supported by the current application code.
+
+\subsection{Feature Quality and Preprocessing}
+A feature pipeline for this type of system must begin with input-quality checks rather than immediately assigning a risk score. For speech recordings, the pipeline should record sample rate and duration, detect clipping and long silences, and reject recordings that do not contain enough usable speech. Audio normalization should be applied consistently, while any denoising method should be fixed before evaluation. Automatic speech recognition errors may affect word counts and semantic features; where transcripts are used, the system should preserve the transcript and record the recognition model and version. Human correction, if allowed by the protocol, must be applied consistently and documented.
+
+Text features require similarly explicit definitions. A lexical-diversity statistic depends on tokenization, treatment of repeated words, language, and response length. Semantic similarity depends on the embedding model and reference text. An LLM-generated score can vary with prompt wording and model version, so it should not be treated as a clinical measurement without a reliability study. Memory scores should be calculated from the responses actually supplied by the participant, using a fixed scoring rubric. For reaction-time tasks, browser timing, device performance, missed responses, and unusually fast anticipatory clicks should be recorded as quality flags. These checks make it possible to distinguish an observed low score from a technical failure.
+
+The current application contains fallback paths that can return synthetic or random values when some input is missing or when a feature is not extracted. Such behaviour can keep a demonstration interface running, but it contaminates research data because the stored feature may no longer represent the participant. In an evaluation build, missing inputs should produce an explicit missing-value state and a reason code. A task should be marked invalid or repeated according to a predefined rule; a random replacement should never be passed to a classifier. Unit tests should use known signals or hand-scored examples to verify that each feature function returns stable results.
+
+\subsection{Fusion and Explainability Plan}
+The first research baseline should use early fusion of the feature groups in (1), because it is straightforward to reproduce and compare. Before adding a neural attention layer, each modality should be evaluated separately and the fused model should be tested on identical participant-level folds. If the fused model performs better, the improvement should be reported with uncertainty and checked for class-specific trade-offs. If it does not, that is still a meaningful result: a larger feature vector is not automatically more informative, particularly when sample size is small or some features are noisy.
+
+Explainability should be added only after the classifier is fitted and evaluated. For tree-based models, SHAP can summarize the contribution of features to predictions; for other model families, an appropriate explanation method may be used. Global feature rankings should be accompanied by class-wise or individual examples where relevant. Explanation values are conditional on the trained model and data distribution, so they should be described as model attributions, not proof of a biological mechanism. A feature such as delayed recall may be clinically plausible, but its contribution to the model must be measured from the real feature matrix and held-out or clearly defined evaluation samples.
+
+\subsection{Candidate Feature Representation}
+Let the four currently emphasized feature groups be speech $\mathbf{x}_s$, language $\mathbf{x}_l$, memory $\mathbf{x}_m$, and executive function $\mathbf{x}_e$. A candidate fused representation is
+\begin{equation}
+\mathbf{x}=\left[\mathbf{x}_s\;\Vert\;\mathbf{x}_l\;\Vert\;\mathbf{x}_m\;\Vert\;\mathbf{x}_e\right],
+\label{eq:fusion}
+\end{equation}
+where $\Vert$ denotes concatenation. Examples include speech rate and pause duration; lexical diversity and semantic similarity; immediate and delayed recall; and reaction time or signal-detection sensitivity. Each feature needs a documented definition, units, missing-value policy, and extraction test. Features should be standardized using parameters estimated from training data only, then applied unchanged to validation and test data.
+
+For a validated classifier $f$, the target would be $\hat{y}=f(\mathbf{x})$, where $\hat{y}$ is a predicted class or risk category. At present, this equation describes the intended experimental pipeline rather than a verified trained model. A model output should only be called a probability if calibration has been evaluated; a heuristic score or LLM-generated explanation is not equivalent to a calibrated disease probability.
+
+\subsection{Implementation Audit}
+Review of the supplied project archive found that some algorithm labels in the application are more ambitious than the corresponding implementation. In particular, the Python code contains random-number-based values for selected speech and motor-related scores, and the deep-model module returns pseudo-random embeddings rather than embeddings extracted by a loaded Wav2Vec2 or language model. Some fallback paths also create synthetic values when observations are unavailable. Consequently, the current prototype cannot support claims that a trained CNN, BiLSTM, Wav2Vec2, cross-attention transformer, or five-class classifier has been experimentally validated. These components should be described as planned or scaffolded until genuine inference and model artefacts are provided.
+
+\section{Evaluation Protocol}
+A defensible evaluation requires a dataset with documented inclusion criteria, label provenance, consent or public-use permissions, and a clear link between each participant and each feature record. The dataset should be divided at participant level so that samples from the same person cannot occur in both training and testing. If the dataset is small, stratified group cross-validation can estimate variability, but an untouched test set is still useful when enough data are available. Any imputation, scaling, feature selection, or hyperparameter tuning must be performed inside each training fold to prevent leakage.
+
+The initial model comparison should include a simple majority-class baseline and conventional classifiers such as logistic regression, support vector machines, and random forests. A gradient-boosted tree model may be added for tabular features. Model choice should be based on cross-validated performance and calibration, not on the sophistication of its name. For multi-class outcomes, report per-class precision and recall, macro-F1, balanced accuracy, a confusion matrix, and one-versus-rest ROC-AUC where probabilities and sufficient sample counts support it. Confidence intervals should be estimated where possible. An ablation experiment should compare individual task groups with their combination to test whether fusion contributes measurable benefit.
+
+\begin{table}[t]
+\caption{Minimum information required for a reproducible evaluation}
+\label{tab:eval}
+\centering
+\footnotesize
+\begin{tabular}{p{0.31\columnwidth}p{0.59\columnwidth}}
+\toprule
+\textbf{Item} & \textbf{Required report detail}\\
+\midrule
+Dataset & Source, version, participants, class counts, label criteria, permissions\\
+Features & Feature definitions, extraction software, missing-data rules\\
+Split & Participant-level train/validation/test allocation or grouped folds\\
+Training & Model version, hyperparameters, seeds, tuning procedure\\
+Metrics & Macro-F1, balanced accuracy, per-class results, confusion matrix\\
+Reproducibility & Code version, dependency list, saved model, prediction logs\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Metrics and Statistical Reporting}
+For a multi-class experiment, accuracy is the proportion of correct predictions across all examples, but it can obscure weak performance on a less frequent class. Precision and recall should therefore be reported per class, together with macro-F1 and balanced accuracy. For class $c$, precision is $TP_c/(TP_c+FP_c)$ and recall is $TP_c/(TP_c+FN_c)$, where $TP_c$, $FP_c$, and $FN_c$ denote the corresponding one-versus-rest counts. The class-wise F1-score is the harmonic mean of precision and recall. Macro-F1 is the unweighted average across classes and is useful when the class distribution is not uniform. These metrics should be calculated from the same held-out predictions used to create the confusion matrix and ROC curves.
+
+AUC values require particular care. In a multi-class setting, the paper must state whether a one-versus-rest or one-versus-one strategy was used and whether the reported macro value is an unweighted average. ROC-AUC does not replace sensitivity, specificity, or calibration analysis. If the system displays a probability to a user, calibration should be assessed separately, for example with reliability diagrams or a Brier score. With limited sample sizes, the results should include confidence intervals or variation across folds rather than only a single point estimate. If the same benchmark is used repeatedly to choose features and tune the model, it no longer functions as an independent test set.
+
+\subsection{Proposed Ablation and Robustness Tests}
+A useful ablation study would compare four configurations: speech-only, language-only, memory-only, and executive-function-only models, followed by pairwise combinations and the complete feature vector. Every configuration must use the same participant-level folds and comparable tuning budgets. This comparison would test whether each task group contributes information beyond the other groups. A further analysis can remove features with high missingness or low reliability and measure whether performance changes. These tests should be specified before inspecting the final test results to reduce the temptation to report only favourable configurations.
+
+Robustness checks should consider differences in recording duration, background noise, language, age, education, and device type when those metadata are available and ethically usable. If a model is trained on one language or one dataset and evaluated on another, the shift should be described explicitly. Where the sample size does not support subgroup estimates, the paper should state that limitation rather than implying fairness from an overall accuracy figure. The study should also distinguish participant-level generalization from repeated-session performance: multiple recordings from the same individual are not independent participants.
+
+\subsection{Reproducibility Checklist for the Next Iteration}
+Before a new set of results is written into the paper, the project should produce a compact experiment record containing: (i) dataset source and licence; (ii) a participant-level split manifest using pseudonymous identifiers; (iii) a versioned feature-extraction script; (iv) a configuration file with fixed random seeds and hyperparameters; (v) the fitted model and preprocessing objects; (vi) per-participant held-out predictions; and (vii) scripts that regenerate the confusion matrix, ROC curves, metrics table, and SHAP plot. The data and code do not necessarily need to be publicly released if access restrictions apply, but the paper should explain what can be shared and what prevents sharing. This record is particularly important for NeuroMed because the current source contains synthetic fallbacks and placeholder embeddings that could otherwise be mistaken for measured features.
+
+\section{Preliminary Figures and Interpretation}
+The three figures provided with the project materials are included below to preserve the current project record. They report a normalized five-class confusion matrix with 94.7\% overall accuracy, class-wise ROC-AUC values from 0.951 to 0.985 and macro-AUC of 0.968, and a SHAP feature-importance chart. These values are transcribed from the supplied graphics, not independently reproduced by the authors of this draft. The archive did not contain the participant-level dataset, split indices, saved fitted model, or run logs needed to verify them. In addition, some feature names in the SHAP graphic correspond to proposed motor and oculomotor tasks rather than clearly implemented functions. Therefore, these plots must be regenerated from a documented experiment before submission as validated results.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_confusion_matrix.pdf}
+\caption{Confusion matrix supplied with the project materials. The graphic reports 94.7\% overall accuracy; the underlying predictions and evaluation split were not available for independent verification.}
+\label{fig:cm}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_roc_curves.pdf}
+\caption{ROC curves supplied with the project materials. The plotted macro-average AUC is 0.968; these values should be treated as provisional until regenerated from a reproducible evaluation.}
+\label{fig:roc}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_shap_feature_importance.pdf}
+\caption{SHAP feature-attribution graphic supplied with the project materials. It is illustrative of the intended explainability view and should only be described as model-derived after confirming the fitted model, feature matrix, and SHAP computation.}
+\label{fig:shap}
+\end{figure}
+
+The supplied confusion matrix and ROC graphic suggest strong separation between the five labelled categories. However, a high reported score alone is not enough to establish generalization, especially where class sizes are modest or the split process is unknown. A reliable report should include the number of participants in each split, the exact label source, class-wise errors, and uncertainty intervals. ROC curves should be calculated from held-out predictions rather than from training scores. Similarly, SHAP values explain the behaviour of a particular fitted model on a particular feature distribution; they do not establish that a feature is a biological cause or a clinically validated biomarker.
+
+\section{Ethical, Safety, and Privacy Considerations}
+NeuroMed handles information that could be sensitive, including voice recordings, cognitive responses, profile information, and derived scores. A research deployment should minimize data collection, explain the purpose of each field, restrict access, protect stored records, and define retention and deletion procedures. Public benchmark datasets must be used according to their access conditions. New participant data should not be collected for research without following the institution's applicable ethics-review and informed-consent process. The system should not claim compliance with a healthcare regulation merely because it has a consent screen or local database.
+
+The interface and paper should use language such as â€œresearch screening prototypeâ€ rather than â€œdiagnosis.â€ Performance may vary with age, language, accent, education, hearing, microphone quality, motor limitations, and other factors. The system should report that results are not medical advice and should direct users with concerns to qualified healthcare professionals. Any future clinical evaluation would require prospective study design, representative participants, comparison with an appropriate reference standard, external validation, and review by relevant clinical and ethics stakeholders.
+
+\section{Conclusion and Future Work}
+This paper has described NeuroMed as a web-based framework for organizing speech, language, memory, and executive-function tasks within a single research workflow. The framework offers a practical starting point for collecting structured observations and exploring whether their combination provides useful information. The accompanying literature supports continued investigation of machine learning across neurological data modalities, but it does not validate the present prototype. Code inspection identified random or synthetic fallback values and model components that are not yet loaded as trained feature extractors. The supplied accuracy, ROC, and SHAP graphics must therefore remain provisional until the underlying experiment is documented and reproduced.
+
+The next development steps are to remove synthetic fallback values from assessment paths, implement and unit-test deterministic feature extraction, select an accessible dataset with compatible labels and permissions, train baseline models using participant-level splits, and regenerate all reported plots from held-out predictions. A later version can evaluate motor and oculomotor tasks, add calibrated probabilities and SHAP explanations for a verified model, and test performance across languages and demographic groups. Until such work is complete, NeuroMed should be regarded as a research prototype rather than a diagnostic system.
+
+\section*{Acknowledgment}
+The authors acknowledge the Department of Information Science and Engineering, Malnad College of Engineering, Hassan, Karnataka, for academic guidance and project support.
+
+\balance
+\begin{thebibliography}{00}
+\bibitem{bennet2024} M. Anto Bennet, J. P. G. Jeyaraj, K. J. Subha, et al., ``Alzheimer's Disease Recognition and Detection using Machine Learning,'' in \textit{Proc. 5th Int. Conf. Smart Electronics and Communication (ICOSEC)}, 2024, doi: 10.1109/ICOSEC61587.2024.10722351.
+\bibitem{banu} J. Faritha Banu, R. Kingsly Stephen, N. Aditya, and D. R. L. C., ``Alzheimer's Disease Detection using Deep Learning Algorithm,'' in \textit{Proc. 11th Int. Conf. Computing for Sustainable Global Development (INDIACom)}, 2024.
+\bibitem{ganesh} C. S. C. A. Rama Ganesh, G. Sri Nithin, S. Akshay, and T. V. N. Rao, ``Multi class Alzheimer disease detection using deep learning techniques,'' in \textit{Proc. Int. Conf. Decision Aid Sciences and Applications (DASA)}, 2022, doi: 10.1109/DASA54658.2022.9765267.
+\bibitem{durongbhan} P. Durongbhan, Y. Zhao, L. Chen, P. Zis, M. De Marco, Z. C. Unwin, A. Venneri, X. He, S. Li, Y. Zhao, D. J. Blackburn, and P. G. Sarrigiannis, ``A Dementia Classification Framework Using Frequency and Time-Frequency Features Based on EEG Signals,'' \textit{IEEE Trans. Neural Syst. Rehabil. Eng.}, vol. 27, no. 5, pp. 826--835, 2019.
+\bibitem{sen} S. Y. Sen, O. Karabiber Cura, and A. Akan, ``Classification of Dementia EEG Signals by Using Time-Frequency Images for Deep Learning,'' in \textit{Proc. Innovations in Intelligent Systems and Applications Conf. (ASYU)}, 2023, doi: 10.1109/ASYU58738.2023.10296777.
+\bibitem{bakare} R. Bakare, V. Shete, M. Tsolaki, and I. Kompatsiaris, ``Machine Learning Approach for Dementia Classification using EEG Signal Analysis,'' in \textit{Proc. 1st Int. Conf. Cognitive Computing and Engineering Education (ICCCEE)}, 2023, doi: 10.1109/ICCCEE55951.2023.10424462.
+\bibitem{cura} O. Karabiber Cura, G. C. Yilmaz, and H. S. T\"ure, ``Classification of Dementia EEG Based on Sub-bands Using Time-Frequency Approaches,'' in \textit{Proc. 30th Signal Processing and Communications Applications Conf. (SIU)}, 2022, doi: 10.1109/SIU55565.2022.9864898.
+\bibitem{lee2024} H.-Y. Lee, M.-K. Jung, and C.-H. Lee, ``Detection of Alzheimer's disease and Frontotemporal Dementia: An Explainable Machine Learning Approach Using EEG Signals, in \textit{Proc. 13th Int. Conf. Brain-Computer Interface (BCI)}, 2025, doi: 10.1109/BCI65088.2025.10931557.
+\bibitem{lee2025} D.-G. Lee and S.-B. Lee, ``Diagnosis of Alzheimer's Disease and Frontotemporal Dementia From Electroencephalography Signals,'' \textit{IEEE Trans. Neural Syst. Rehabil. Eng.}, vol. 33, pp. 2160--2171, 2025.
+\bibitem{si} Y. Si, R. He, L. Jiang, D. Yao, H. Zhang, P. Xu, X. Ma, L. Yu, and F. Li, ``Differentiating Between Alzheimer's Disease and Frontotemporal Dementia Based on the Resting-State Multilayer EEG Network,'' \textit{IEEE Trans. Neural Syst. Rehabil. Eng.}, vol. 31, pp. 4521--4531, 2023.
+\bibitem{bhattacharya} S. Bhattacharya, K. Kriukova, A. Bennett, C. Alba, and D. Duncan, ``Alzheimer's disease and Frontotemporal Dementia Prediction Using Variational Mode Decomposition and Machine Learning,'' in \textit{Proc. 10th Int. Conf. Control, Decision and Information Technologies (CoDIT)}, 2024, doi: 10.1109/CoDIT62066.2024.10708596.
+\bibitem{mccombe} N. McCombe, A. Joshi, D. P. Finn, P. L. McClean, G. Roberts, J. T. O'Brien, A. J. Thomas, J. P. M. Kane, and K. Wong-Lin, ``Distinguishing Lewy Body Dementia from Alzheimer's Disease using Machine Learning on Heterogeneous Data: A Feasibility Study,'' in \textit{Proc. 44th Annu. Int. Conf. IEEE Engineering in Medicine and Biology Society (EMBC)}, 2022, doi: 10.1109/EMBC48229.2022.9871714.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,282 @@
+[
+  {
+    "patientId": "PT-NORM-101",
+    "demographics": {
+      "age": 58,
+      "gender": "Female",
+      "educationYears": 16,
+      "nativeLanguage": "en"
+    },
+    "clinicalDiagnosis": "Healthy Control (Normal Cognitive & Motor Profile)",
+    "moduleA_Speech": {
+      "speechRateWPM": 142.5,
+      "pauseDurationSec": 0.42,
+      "prosodyScore": 94.8,
+      "jitterPercent": 0.0031,
+      "shimmerDB": 0.14,
+      "ddkRateHz": 6.8,
+      "dysarthriaStatus": "Normal"
+    },
+    "moduleB_Language": {
+      "typeTokenRatio": 0.84,
+      "semanticCoherence": 93.2,
+      "categoryFluencyCount": 22,
+      "clusteringScore": 91.5,
+      "syntacticAccuracy": 98.0
+    },
+    "moduleC_Memory": {
+      "immediateRecallScore": 100.0,
+      "storyUnitsRecalled": "6/7",
+      "delayedRetentionScore": 94.0,
+      "orientationScore": 100.0
+    },
+    "moduleD_Executive": {
+      "meanReactionTimeMs": 235,
+      "dPrimeAttention": 3.85,
+      "flankerInhibitionScore": 96.5,
+      "socialJudgmentScore": 95.0
+    },
+    "moduleE_Motor": {
+      "spiralSmoothness": 94.2,
+      "tremorRisk": "Low Risk",
+      "tappingFrequencyHz": 5.2,
+      "rhythmRegularity": 96.0
+    },
+    "moduleF_Oculomotor": {
+      "antiSaccadeAccuracy": 100.0,
+      "meanLatencyMs": 220,
+      "fixationStability": 97.5
+    },
+    "predictedRiskProbabilities": {
+      "normalProfile": 96.2,
+      "parkinsons": 1.2,
+      "alzheimers": 1.5,
+      "frontotemporal": 0.6,
+      "lewyBody": 0.5
+    }
+  },
+  {
+    "patientId": "PT-PD-204",
+    "demographics": {
+      "age": 67,
+      "gender": "Male",
+      "educationYears": 14,
+      "nativeLanguage": "en"
+    },
+    "clinicalDiagnosis": "Parkinson's Disease (Early Stage Hoehn & Yahr II)",
+    "moduleA_Speech": {
+      "speechRateWPM": 108.0,
+      "pauseDurationSec": 1.15,
+      "prosodyScore": 62.4,
+      "jitterPercent": 0.0118,
+      "shimmerDB": 0.58,
+      "ddkRateHz": 4.1,
+      "dysarthriaStatus": "Hypokinetic Dysarthria"
+    },
+    "moduleB_Language": {
+      "typeTokenRatio": 0.76,
+      "semanticCoherence": 88.0,
+      "categoryFluencyCount": 16,
+      "clusteringScore": 82.0,
+      "syntacticAccuracy": 92.0
+    },
+    "moduleC_Memory": {
+      "immediateRecallScore": 80.0,
+      "storyUnitsRecalled": "5/7",
+      "delayedRetentionScore": 78.0,
+      "orientationScore": 100.0
+    },
+    "moduleD_Executive": {
+      "meanReactionTimeMs": 345,
+      "dPrimeAttention": 2.9,
+      "flankerInhibitionScore": 84.0,
+      "socialJudgmentScore": 90.0
+    },
+    "moduleE_Motor": {
+      "spiralSmoothness": 58.4,
+      "tremorRisk": "High Risk (4.8 Hz tremor band)",
+      "tappingFrequencyHz": 3.2,
+      "rhythmRegularity": 64.5
+    },
+    "moduleF_Oculomotor": {
+      "antiSaccadeAccuracy": 87.5,
+      "meanLatencyMs": 295,
+      "fixationStability": 88.0
+    },
+    "predictedRiskProbabilities": {
+      "normalProfile": 8.4,
+      "parkinsons": 86.8,
+      "alzheimers": 2.5,
+      "frontotemporal": 1.1,
+      "lewyBody": 1.2
+    }
+  },
+  {
+    "patientId": "PT-AD-309",
+    "demographics": {
+      "age": 73,
+      "gender": "Female",
+      "educationYears": 12,
+      "nativeLanguage": "en"
+    },
+    "clinicalDiagnosis": "Mild Cognitive Impairment / Early Alzheimer's Disease",
+    "moduleA_Speech": {
+      "speechRateWPM": 95.0,
+      "pauseDurationSec": 1.85,
+      "prosodyScore": 70.2,
+      "jitterPercent": 0.0042,
+      "shimmerDB": 0.22,
+      "ddkRateHz": 5.4,
+      "dysarthriaStatus": "Normal Oral Motor"
+    },
+    "moduleB_Language": {
+      "typeTokenRatio": 0.52,
+      "semanticCoherence": 64.0,
+      "categoryFluencyCount": 9,
+      "clusteringScore": 54.0,
+      "syntacticAccuracy": 78.0
+    },
+    "moduleC_Memory": {
+      "immediateRecallScore": 60.0,
+      "storyUnitsRecalled": "2/7",
+      "delayedRetentionScore": 20.0,
+      "orientationScore": 66.7
+    },
+    "moduleD_Executive": {
+      "meanReactionTimeMs": 380,
+      "dPrimeAttention": 2.1,
+      "flankerInhibitionScore": 72.0,
+      "socialJudgmentScore": 82.0
+    },
+    "moduleE_Motor": {
+      "spiralSmoothness": 82.0,
+      "tremorRisk": "Low Risk",
+      "tappingFrequencyHz": 4.6,
+      "rhythmRegularity": 88.0
+    },
+    "moduleF_Oculomotor": {
+      "antiSaccadeAccuracy": 75.0,
+      "meanLatencyMs": 330,
+      "fixationStability": 82.0
+    },
+    "predictedRiskProbabilities": {
+      "normalProfile": 6.2,
+      "parkinsons": 3.1,
+      "alzheimers": 88.4,
+      "frontotemporal": 1.8,
+      "lewyBody": 0.5
+    }
+  },
+  {
+    "patientId": "PT-FTD-412",
+    "demographics": {
+      "age": 61,
+      "gender": "Male",
+      "educationYears": 18,
+      "nativeLanguage": "en"
+    },
+    "clinicalDiagnosis": "Behavioral Variant Frontotemporal Dementia (bvFTD)",
+    "moduleA_Speech": {
+      "speechRateWPM": 138.0,
+      "pauseDurationSec": 0.55,
+      "prosodyScore": 82.0,
+      "jitterPercent": 0.0034,
+      "shimmerDB": 0.16,
+      "ddkRateHz": 6.2,
+      "dysarthriaStatus": "Normal"
+    },
+    "moduleB_Language": {
+      "typeTokenRatio": 0.62,
+      "semanticCoherence": 72.0,
+      "categoryFluencyCount": 8,
+      "clusteringScore": 48.0,
+      "syntacticAccuracy": 84.0
+    },
+    "moduleC_Memory": {
+      "immediateRecallScore": 80.0,
+      "storyUnitsRecalled": "5/7",
+      "delayedRetentionScore": 76.0,
+      "orientationScore": 100.0
+    },
+    "moduleD_Executive": {
+      "meanReactionTimeMs": 310,
+      "dPrimeAttention": 2.65,
+      "flankerInhibitionScore": 58.0,
+      "socialJudgmentScore": 42.0
+    },
+    "moduleE_Motor": {
+      "spiralSmoothness": 88.0,
+      "tremorRisk": "Low Risk",
+      "tappingFrequencyHz": 5.0,
+      "rhythmRegularity": 90.0
+    },
+    "moduleF_Oculomotor": {
+      "antiSaccadeAccuracy": 50.0,
+      "meanLatencyMs": 380,
+      "fixationStability": 79.0
+    },
+    "predictedRiskProbabilities": {
+      "normalProfile": 7.5,
+      "parkinsons": 2.0,
+      "alzheimers": 3.8,
+      "frontotemporal": 85.2,
+      "lewyBody": 1.5
+    }
+  },
+  {
+    "patientId": "PT-DLB-515",
+    "demographics": {
+      "age": 70,
+      "gender": "Male",
+      "educationYears": 16,
+      "nativeLanguage": "en"
+    },
+    "clinicalDiagnosis": "Dementia with Lewy Bodies (DLB)",
+    "moduleA_Speech": {
+      "speechRateWPM": 112.0,
+      "pauseDurationSec": 1.2,
+      "prosodyScore": 68.0,
+      "jitterPercent": 0.0088,
+      "shimmerDB": 0.42,
+      "ddkRateHz": 4.6,
+      "dysarthriaStatus": "Mild Dysarthria"
+    },
+    "moduleB_Language": {
+      "typeTokenRatio": 0.7,
+      "semanticCoherence": 78.0,
+      "categoryFluencyCount": 12,
+      "clusteringScore": 70.0,
+      "syntacticAccuracy": 85.0
+    },
+    "moduleC_Memory": {
+      "immediateRecallScore": 80.0,
+      "storyUnitsRecalled": "4/7",
+      "delayedRetentionScore": 70.0,
+      "orientationScore": 83.3
+    },
+    "moduleD_Executive": {
+      "meanReactionTimeMs": 420,
+      "dPrimeAttention": 1.85,
+      "flankerInhibitionScore": 62.0,
+      "socialJudgmentScore": 78.0
+    },
+    "moduleE_Motor": {
+      "spiralSmoothness": 66.0,
+      "tremorRisk": "Moderate Risk",
+      "tappingFrequencyHz": 3.8,
+      "rhythmRegularity": 68.0
+    },
+    "moduleF_Oculomotor": {
+      "antiSaccadeAccuracy": 37.5,
+      "meanLatencyMs": 440,
+      "fixationStability": 61.0
+    },
+    "predictedRiskProbabilities": {
+      "normalProfile": 4.8,
+      "parkinsons": 9.2,
+      "alzheimers": 4.5,
+      "frontotemporal": 2.1,
+      "lewyBody": 79.4
+    }
+  }
+]
